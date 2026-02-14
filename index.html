@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Love</title>
+    <style>
+        /* --- 1. THEME & VARIABLES --- */
+        :root {
+            --neon-brown: #d2691e;
+            --dark-bg: #120a05;
+            --glow: #ff8c00;
+            --gold: #ffd700;
+            --card-bg: rgba(43, 23, 10, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle at center, #2c1a0a 0%, var(--dark-bg) 100%);
+            color: white;
+            font-family: 'Georgia', serif;
+            overflow: hidden; 
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #animation-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; pointer-events: none;
+        }
+
+        /* --- 2. STAGE SYSTEM (MOBILE RESPONSIVE) --- */
+        .stage {
+            height: 100vh;
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 10;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stage.active {
+            display: flex;
+            animation: fadeInStage 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInStage {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stage h1 {
+            /* Responsive font size for headers */
+            font-size: clamp(1.8rem, 7vw, 4rem);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-shadow: 0 0 20px var(--glow);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(210, 105, 30, 0.5);
+            padding: clamp(20px, 5vw, 35px);
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            /* Responsive width for mobile */
+            width: 95%;
+            max-width: 550px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            margin-top: 20px;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .typewriter-content {
+            /* Responsive font size for body text */
+            font-size: clamp(1rem, 4.5vw, 1.3rem);
+            line-height: 1.6;
+            color: #f5deb3;
+            display: inline;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.3rem;
+            background: var(--gold);
+            margin-left: 5px;
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .next-btn {
+            display: none;
+            margin-top: 40px; 
+            padding: 16px 45px;
+            background: var(--neon-brown); 
+            border: none; 
+            color: white;
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 0 25px var(--glow); 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: btnPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.2s;
+        }
+
+        .next-btn:hover { transform: scale(1.1); }
+        .next-btn:active { transform: scale(0.9); }
+
+        @keyframes btnPop { from { transform: scale(0); } to { transform: scale(1); } }
+
+        /* --- 3. ANIMATION ELEMENTS --- */
+        .heart-svg {
+            position: absolute; width: 40px; height: 40px;
+            fill: var(--neon-brown); filter: drop-shadow(0 0 10px var(--glow));
+            opacity: 0; animation: floatUp 10s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg) scale(0.5); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-20vh) rotate(30deg) scale(1.2); opacity: 0; }
+        }
+
+        .trail { position: absolute; width: 3px; height: 70px; background: linear-gradient(to top, transparent, var(--gold)); border-radius: 50%; }
+        
+        .spark {
+            position: absolute; width: 6px; height: 6px; border-radius: 50%;
+            background: var(--spark-color, var(--gold)); 
+            box-shadow: 0 0 12px var(--spark-color, var(--gold)), 0 0 25px var(--glow);
+            animation: blast 1.6s ease-out forwards;
+        }
+
+        @keyframes blast { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(0.1); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="animation-container"></div>
+
+    <!-- Stage 1 -->
+<section class="stage active">
+    <h1>Happy Birthday 🎂🎉</h1>
+    <div class="card">
+        <p class="typewriter-content"
+        data-text="Today is all about you 💖. Happy Birthday to the most special person in my life 🎂✨. Today I celebrate you, your smile 😊, your kindness 🤍, and your beautiful heart 💕. Click the button to start a little journey I made just for my favorite person 💫.">
+        </p>
+    </div>
+    <button class="next-btn" onclick="nextStage()">Let's Go 🚀</button>
+</section>
+
+
+<!-- Stage 2 -->
+<section class="stage">
+    <h1>Our Beginning 💞</h1>
+    <div class="card">
+        <p class="typewriter-content"
+        data-text="It feels like just yesterday we met 💫, yet I can't imagine my life without you anymore ❤️. From the first conversation to today, everything feels magical ✨. You came into my life and made everything better, brighter 🌸, and more meaningful 💖.">
+        </p>
+    </div>
+    <button class="next-btn" onclick="nextStage()">Continue ➡️</button>
+</section>
+
+<!-- Stage 3 -->
+<section class="stage">
+    <h1>Purest Heart 🤍</h1>
+    <div class="card">
+        <p class="typewriter-content"
+        data-text="Your kindness and the way you care for the world 🌍 makes me fall for you more every single day ❤️. You have the purest heart I have ever seen 🤍. You make people feel loved 💕, valued 🌹, and safe 🫶. I am proud to have you in my life 💫.">
+        </p>
+    </div>
+    <button class="next-btn" onclick="nextStage()">Keep Going 💘</button>
+</section>
+
+<!-- Stage 4 -->
+<section class="stage">
+    <h1>Our Starting – Our Journey 🌹</h1>
+    <div class="card">
+        <p class="typewriter-content"
+        data-text="Our starting was beautiful 🌸, and our journey is even more beautiful 💞. We started as two different people, but now our hearts beat together ❤️. Life will bring ups and downs 🎢, but I promise we will face everything together 🤝. Holding your hand feels like holding my whole world 🌎💖.">
+        </p>
+    </div>
+    <button class="next-btn" onclick="nextStage()"> keep Moving ➡️</button>
+</section>
+
+
+<!-- Stage 5 -->
+<section class="stage">
+    <h1>My Wife – My Present 💑</h1>
+    <div class="card">
+        <p class="typewriter-content"
+        data-text="You are my present 🎁, my today ☀️, my reality 💖. Being your husband is the greatest blessing of my life 🙏❤️. Every moment with you feels special ✨. You understand me without words 🤍. You make my normal days feel magical 🌸. I promise to always stand beside you 🤝 in every situation.">
+        </p>
+    </div>
+    <button class="next-btn" onclick="nextStage()"> Hurry Up➡️</button>
+</section>
+
+
+<!-- Stage 6 -->
+<section class="stage">
+    <h1>My Fizzi – My Happiness 🥰</h1>
+    <div class="card">
+        <p class="typewriter-content"
+        data-text="My sweet Fizzi Bakr 💕, you are my pure happiness 😊. Your laugh is my favorite sound 🎶. When I talk to you, all my stress disappears 🌈. You make life colorful 🌸 and beautiful 💖. You are my sunshine ☀️ in dark days and my peace 🕊️ in chaos. I love you more than words can explain ❤️.">
+        </p>
+    </div>
+    <button class="next-btn" onclick="nextStage()"> What?➡️</button>
+</section>
+
+<!-- Stage 7 -->
+<section class="stage">
+    <h1>My Heartbeat – Our Memories 💞💓</h1>
+    <div class="card">
+        <p class="typewriter-content"
+        data-text="You are my heartbeat 💓. Every memory with you is special to me 💞. From our first talks to today, every moment is saved in my heart ❤️. Your smile 😊, your care 🤍, your love 💕 — everything is my treasure 💎. I want to create thousands more memories with you 📸✨.">
+        </p>
+    </div>
+    <button class="next-btn" onclick="nextStage()"> Keep Going➡️</button>
+</section>
+
+
+<!-- Stage 8 -->
+<section class="stage">
+    <h1>The Grand Journey ✨✨</h1>
+    <div class="card">
+        <p class="typewriter-content"
+        data-text="I hope this year brings you as much joy as you bring me 💖. I love you forever ♾️❤️. You deserve every happiness in this world 🌎✨. Look at the sky 🌌 and remember that my love for you is endless 💫.">
+        </p>
+    </div>
+    <button class="next-btn" onclick="nextStage()"> Little Bit More➡️</button>
+</section>
+
+
+<!-- Stage 9 -->
+<section class="stage">
+    <h1>Meri Jaan ❤️</h1>
+    <div class="card">
+        <p class="typewriter-content"
+        data-text="You are the most beautiful part of my life 🌸. Every smile of yours gives me peace 🕊️, and every word of yours gives me strength 💪❤️. I feel lucky every single day 🍀 because you are mine 💖.">
+        </p>
+    </div>
+    <button class="next-btn" onclick="nextStage()">Final Message ❤️</button>
+</section>
+
+
+<!-- Stage 10 -->
+<section class="stage" id="final-stage">
+    <h1>Forever With You 💍 </h1>
+    <div class="card">
+        <p class="typewriter-content"
+        data-text="I dream about our future every day 🌙✨. I see us growing together 🌱, smiling together 😊, building our dreams together 🏡. I want to celebrate every birthday of yours by your side 🎂❤️. I want to grow old with you 👩‍❤️‍👨. You are my forever ♾️, my always 💕, my everything 💖. Happy Birthday once again, my love 🎉.">
+        </p>
+    </div>
+    <button class="next-btn" onclick="location.reload()">Replay Love 🔄❤️</button>
+</section>
+
+
+    <script>
+        const container = document.getElementById('animation-container');
+        let currentStageIndex = 0;
+        let finaleActive = false;
+        let finaleInterval;
+
+        function nextStage() {
+            const stages = document.querySelectorAll('.stage');
+            stages[currentStageIndex].classList.remove('active');
+            currentStageIndex++;
+            if (currentStageIndex < stages.length) {
+                stages[currentStageIndex].classList.add('active');
+                const textEl = stages[currentStageIndex].querySelector('.typewriter-content');
+                setTimeout(() => runTypewriter(textEl), 500);
+            }
+        }
+
+        function runTypewriter(element) {
+            const text = element.getAttribute('data-text');
+            const parentStage = element.closest('.stage');
+            const btn = parentStage.querySelector('.next-btn');
+            element.innerHTML = ''; 
+            let i = 0;
+            const cursor = document.createElement('span');
+            cursor.className = 'cursor';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML = text.substring(0, i + 1);
+                    element.appendChild(cursor);
+                    i++;
+                    setTimeout(type, 35); // Back to your 100ms speed
+                } else {
+                    if(btn) btn.style.display = 'block';
+                    if(parentStage.id === 'final-stage') startGrandFinale();
+                }
+            }
+            type();
+        }
+
+        function startGrandFinale() {
+            if(finaleActive) return;
+            finaleActive = true;
+            finaleInterval = setInterval(() => { shootFirework(true); }, 250);
+        }
+
+        function shootFirework(isFinale = false) {
+            const startX = Math.random() * window.innerWidth;
+            const trail = document.createElement('div');
+            trail.className = 'trail';
+            trail.style.left = startX + 'px';
+            trail.style.bottom = '0px';
+            container.appendChild(trail);
+
+            let height = isFinale ? (Math.random() * 450 + 250) : (Math.random() * 350 + 300); 
+            let currentPos = 0;
+
+            const upInterval = setInterval(() => {
+                currentPos += 12;
+                trail.style.bottom = currentPos + 'px';
+                if(currentPos >= height) {
+                    clearInterval(upInterval);
+                    explode(startX, window.innerHeight - height, isFinale);
+                    trail.remove();
+                }
+            }, 10);
+        }
+
+        function explode(x, y, isFinale) {
+            const particles = isFinale ? 70 : 40; 
+            const colors = ['#ffd700', '#ff8c00', '#ffffff', '#ff1493', '#00ced1', '#adff2f'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+            for(let i=0; i < particles; i++) {
+                const spark = document.createElement('div');
+                spark.className = 'spark';
+                spark.style.left = x + 'px';
+                spark.style.top = y + 'px';
+                spark.style.setProperty('--spark-color', isFinale ? randomColor : 'var(--gold)');
+                
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * (isFinale ? 450 : 250) + 50; 
+                
+                spark.style.setProperty('--x', Math.cos(angle) * dist + 'px');
+                spark.style.setProperty('--y', Math.sin(angle) * dist + 'px');
+                
+                container.appendChild(spark);
+                setTimeout(() => spark.remove(), 1600);
+            }
+        }
+
+        function createHeart() {
+            const div = document.createElement('div');
+            div.innerHTML = `<svg class="heart-svg" viewBox="0 0 32 32"><path d="M16 28.5L14.1 26.6C7.15 20.35 2.5 16.15 2.5 11C2.5 6.8 5.8 3.5 10 3.5C12.35 3.5 14.65 4.65 16 6.45C17.35 4.65 19.65 3.5 22 3.5C26.2 3.5 29.5 6.8 29.5 11C29.5 16.15 24.85 20.35 17.9 26.65L16 28.5Z"/></svg>`;
+            const heart = div.firstElementChild;
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 5 + 7) + "s";
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 12000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            runTypewriter(document.querySelector('.active .typewriter-content'));
+            setInterval(createHeart, 3000);
+            setInterval(() => { if(!finaleActive) shootFirework(); }, 4000);
+        });
+    </script>
+</body> 
+</html>
